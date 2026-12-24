@@ -1,6 +1,31 @@
 {
   "specialPlayers": [
     {
+      "userId": "9EB198533DED3F13",
+      "label": "CHEATER Long arms + Speedboost",
+      "color": "#FF1744"
+    },
+    {
+      "userId": "57A283D3F2EC39B9",
+      "label": "CHEATER Long arms + Low HZ",
+      "color": "#FF1744"
+    },
+    {
+      "userId": "10A36E4992A21DD",
+      "label": "CHEATER Mod Menu",
+      "color": "#FF1744"
+    },
+    {
+      "userId": "60487692358C88F8",
+      "label": "CHEATER Mod Menu",
+      "color": "#FF1744"
+    },
+    {
+      "userId": "F16A2D07DC320E59",
+      "label": "CHEATER Mod Menu",
+      "color": "#FF1744"
+    },
+    {
       "userId": "D9301E740A334D58",
       "label": "CHEATER Mod Menu",
       "color": "#FF1744"
