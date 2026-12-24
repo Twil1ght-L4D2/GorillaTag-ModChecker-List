@@ -60,7 +60,8 @@ h1{font-size:1.45rem;margin:0;letter-spacing:.02em}
 .badge.legal{color:#0d1f14;background:var(--green)}
 .badge.illegal{color:#fff;background:var(--red)}
 .badge.untrusted{color:#231700;background:var(--amber)}
-.name{font-family:var(--mono);font-size:.88rem;overflow-wrap:anywhere}
+.name{font-family:var(--mono);font-size:.88rem;overflow-wrap:anywhere;flex:1 1 auto}
+.row .copy{margin-left:auto;flex:0 0 auto}
 .players{width:100%;border-collapse:collapse;font-size:.9rem}
 .players th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line)}
 .players td{padding:9px 10px;border-bottom:1px solid #1f2227;vertical-align:middle}
@@ -250,7 +251,7 @@ details .hint{color:var(--muted);font-size:.82rem;margin:8px 0 12px}
     var html = '';
     for(var i = 0; i < list.length; i++){
       var e = list[i];
-      html += '<div class="row"><span class="badge ' + e.cat + '">' + e.label + '</span><span class="name">' + esc(e.name) + '</span></div>';
+      html += '<div class="row"><span class="badge ' + e.cat + '">' + e.label + '</span><span class="name">' + esc(e.name) + '</span><button class="copy" type="button" data-copy="' + esc(e.name) + '" title="Copy mod name">Copy</button></div>';
     }
     $('mod-list').innerHTML = html || '<div class="empty">No mod matches this search.</div>';
   }
@@ -389,7 +390,7 @@ details .hint{color:var(--muted);font-size:.82rem;margin:8px 0 12px}
     renderPlayers();
   });
 
-  $('player-wrap').addEventListener('click', function(e){
+  function handleCopyClick(e){
     var btn = e.target.closest ? e.target.closest('.copy') : null;
     if(!btn) return;
     var text = btn.getAttribute('data-copy') || '';
@@ -408,7 +409,10 @@ details .hint{color:var(--muted);font-size:.82rem;margin:8px 0 12px}
       try { document.execCommand('copy'); done(); } catch(err){}
       document.body.removeChild(ta);
     }
-  });
+  }
+
+  $('player-wrap').addEventListener('click', handleCopyClick);
+  $('mod-list').addEventListener('click', handleCopyClick);
 
   load();
 })();
