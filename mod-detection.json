@@ -562,7 +562,22 @@
     { "fragment": "lunarandoatmealaresigma", "exactMatch": true, "displayName": "Metadata Custom OS (Cheat)" },
     { "fragment": "uractuallysoweirdformakingamodcheckerlmaogetalifekid", "exactMatch": false, "displayName": "Malachi Menu Reborn" },
     { "fragment": "frhiugvhrej", "exactMatch": false, "displayName": "Resurgence" },
-    { "fragment": "stopusiոɡmoԁstհatpromoteհarassmeոt", "exactMatch": true, "displayName": "Resurgence" }
+    { "fragment": "stopusiոɡmoԁstհatpromoteհarassmeոt", "exactMatch": true, "displayName": "Resurgence" },
+    { "fragment": "gorillanametags", "exactMatch": false, "displayName": "GorillaNametags" },
+    { "fragment": "monkecosmetics", "exactMatch": false, "displayName": "MonkeCosmetics" },
+    { "fragment": "boydoiloveinformation", "exactMatch": true, "displayName": "Boy Do I Love Information" },
+    { "fragment": "gphys", "exactMatch": false, "displayName": "GPhys" },
+    { "fragment": "dingus", "exactMatch": true, "displayName": "Dingus" },
+    { "fragment": "grazeheath", "exactMatch": false, "displayName": "Graze Health System" },
+    { "fragment": "fallmonkeprop", "exactMatch": false, "displayName": "FallMonke Prop" },
+    { "fragment": "pineappleterminal", "exactMatch": false, "displayName": "Pineapple Terminal" },
+    { "fragment": "spankyui", "exactMatch": false, "displayName": "SpankyUI" },
+    { "fragment": "bp15slobbygui", "exactMatch": true, "displayName": "bp15's Lobby GUI" },
+    { "fragment": "blueyyywasd", "exactMatch": true, "displayName": "Blueyyy WASD" },
+    { "fragment": "shinyutils", "exactMatch": false, "displayName": "ShinyUtils" },
+    { "fragment": "profilepictures", "exactMatch": true, "displayName": "Profile Pictures" },
+    { "fragment": "castingshouldbefree", "exactMatch": true, "displayName": "CastingShouldBeFree" },
+    { "fragment": "custompropertysetter", "exactMatch": false, "displayName": "CustomPropertySetter" }
   ],
   "specialKeys": {
     "sakuraa": [
