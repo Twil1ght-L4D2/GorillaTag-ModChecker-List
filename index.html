@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0c0d0f">
-<meta name="description" content="YoRHa Checker database browser: Gorilla Tag mod-detection list and special player list.">
+<meta name="description" content="YoRHa Checker database browser: Gorilla Tag mod-detection list and flagged player list.">
 <title>YoRHa Checker — Database</title>
 <style>
 :root{
@@ -100,7 +100,7 @@ details .hint{color:var(--muted);font-size:.82rem;margin:8px 0 12px}
       <div class="logo" aria-hidden="true">YC</div>
       <div>
         <h1>YoRHa Checker — Database</h1>
-        <div class="sub">Gorilla Tag mod detection list &amp; special player list</div>
+        <div class="sub">Gorilla Tag mod detection list &amp; flagged player list</div>
       </div>
     </div>
     <div class="top-links">
@@ -113,7 +113,7 @@ details .hint{color:var(--muted);font-size:.82rem;margin:8px 0 12px}
   <section class="stats" aria-label="Database summary">
     <div class="stat"><div class="k">Mod list version</div><div class="v" id="stat-version">—</div><div class="d" id="stat-updated">—</div></div>
     <div class="stat"><div class="k">Mod entries</div><div class="v" id="stat-mods">—</div><div class="d" id="stat-mods-detail">—</div></div>
-    <div class="stat"><div class="k">Special players</div><div class="v" id="stat-players">—</div><div class="d">Known user IDs</div></div>
+    <div class="stat"><div class="k">Flagged players</div><div class="v" id="stat-players">—</div><div class="d">Cheaters, toxic, racist &amp; more</div></div>
     <div class="stat"><div class="k">Display-name rules</div><div class="v" id="stat-rules">—</div><div class="d">Name → readable mod name</div></div>
   </section>
 
@@ -121,7 +121,7 @@ details .hint{color:var(--muted);font-size:.82rem;margin:8px 0 12px}
 
   <nav class="tabs" role="tablist">
     <button class="tab" role="tab" aria-selected="true" data-panel="panel-mods">Mod list</button>
-    <button class="tab" role="tab" aria-selected="false" data-panel="panel-players">Player list</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="panel-players">Flagged players</button>
     <button class="tab" role="tab" aria-selected="false" data-panel="panel-info">Info</button>
   </nav>
 
@@ -169,9 +169,9 @@ details .hint{color:var(--muted);font-size:.82rem;margin:8px 0 12px}
       <p>This page shows the live contents of the two JSON files used by the <strong>YoRHa Checker</strong> Gorilla Tag mod. It reads them directly from this repository, so it updates as soon as a file is changed.</p>
       <ul>
         <li><code>mod-detection.json</code> — mod names in three lists: <strong>legal</strong> (allowed mods), <strong>illegal</strong> (cheat / mod menus) and <strong>untrusted</strong> (unknown or untrusted creators).</li>
-        <li><code>playerlist.json</code> — known special player user IDs with a label and a color.</li>
+        <li><code>playerlist.json</code> — flagged player user IDs (cheaters, toxic, racist, etc.) with a label and a color.</li>
       </ul>
-      <p>To add a mod, add its name to the correct list in <code>mod-detection.json</code> and add a display-name rule if the raw name is not readable. To add a player, add an object with <code>userId</code> (16 hex characters), <code>label</code> and <code>color</code> to <code>specialPlayers</code> in <code>playerlist.json</code>.</p>
+      <p>To add a mod, add its name to the correct list in <code>mod-detection.json</code> and add a display-name rule if the raw name is not readable. To add a flagged player, add an object with <code>userId</code> (16 hex characters), <code>label</code> and <code>color</code> to <code>specialPlayers</code> in <code>playerlist.json</code>.</p>
       <p>Schema version of the mod list: <span id="info-schema">—</span> · Repository: <a href="https://github.com/Twil1ght-L4D2/GorillaTag-ModChecker-List" target="_blank" rel="noopener">Twil1ght-L4D2/GorillaTag-ModChecker-List</a></p>
     </div>
   </section>
@@ -245,9 +245,9 @@ details .hint{color:var(--muted);font-size:.82rem;margin:8px 0 12px}
       if(!q) return true;
       return String(p.label || '').toLowerCase().indexOf(q) !== -1 || String(p.userId || '').toLowerCase().indexOf(q) !== -1;
     });
-    $('player-count').textContent = list.length + ' / ' + playersData.length + ' players';
+    $('player-count').textContent = list.length + ' / ' + playersData.length + ' flagged players';
     if(!list.length){
-      $('player-wrap').innerHTML = '<div class="empty">No player matches this search.</div>';
+      $('player-wrap').innerHTML = '<div class="empty">No flagged player matches this search.</div>';
       return;
     }
     var html = '';
