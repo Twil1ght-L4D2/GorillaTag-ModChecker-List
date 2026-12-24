@@ -156,6 +156,7 @@ details .hint{color:var(--muted);font-size:.82rem;margin:8px 0 12px}
       <input class="search" id="player-search" type="search" placeholder="Search a label or user ID…" autocomplete="off">
       <span class="count" id="player-count"></span>
     </div>
+    <div class="chips" id="player-chips" style="margin-bottom:14px"></div>
     <div id="player-wrap">
       <table class="players">
         <thead><tr><th>Label</th><th>User ID</th><th class="hide-sm">Color</th><th></th></tr></thead>
@@ -188,7 +189,21 @@ details .hint{color:var(--muted);font-size:.82rem;margin:8px 0 12px}
   'use strict';
   var modsData = null;
   var playersData = [];
-  var state = { cat: 'all', modQuery: '', playerQuery: '' };
+  var PLAYER_CATS = [
+    { id: 'all', label: 'All' },
+    { id: 'modmenu', label: 'Mod Menu', kw: 'mod menu' },
+    { id: 'walksim', label: 'Walk Sim', kw: 'walk sim' },
+    { id: 'longarms', label: 'Long Arms', kw: 'long arms' },
+    { id: 'toxic', label: 'Toxic', kw: 'toxic' },
+    { id: 'racist', label: 'Racist', kw: 'racist' },
+    { id: 'doxxer', label: 'Doxxer', kw: 'doxxer' },
+    { id: 'fly', label: 'Fly', kw: 'fly' },
+    { id: 'worldscale', label: 'World Scale', kw: 'world scale' },
+    { id: 'lowfps', label: 'Low FPS', kw: 'low fps' },
+    { id: 'soundboard', label: 'Soundboard', kw: 'soundboard' },
+    { id: 'other', label: 'Other' }
+  ];
+  var state = { cat: 'all', modQuery: '', playerQuery: '', playerCat: 'all' };
 
   function $(id){ return document.getElementById(id); }
   function esc(s){
@@ -240,15 +255,44 @@ details .hint{color:var(--muted);font-size:.82rem;margin:8px 0 12px}
     $('mod-list').innerHTML = html || '<div class="empty">No mod matches this search.</div>';
   }
 
+  function playerMatchesCat(p, catId){
+    if(catId === 'all') return true;
+    var label = String(p.label || '').toLowerCase();
+    if(catId === 'other'){
+      for(var i = 0; i < PLAYER_CATS.length; i++){
+        if(PLAYER_CATS[i].kw && label.indexOf(PLAYER_CATS[i].kw) !== -1) return false;
+      }
+      return true;
+    }
+    for(var j = 0; j < PLAYER_CATS.length; j++){
+      if(PLAYER_CATS[j].id === catId){
+        return label.indexOf(PLAYER_CATS[j].kw) !== -1;
+      }
+    }
+    return true;
+  }
+
+  function renderPlayerChips(){
+    var html = '';
+    for(var i = 0; i < PLAYER_CATS.length; i++){
+      var c = PLAYER_CATS[i];
+      var n = playersData.filter(function(p){ return playerMatchesCat(p, c.id); }).length;
+      html += '<button class="chip' + (state.playerCat === c.id ? ' on' : '') + '" type="button" data-cat="' + c.id + '">'
+        + esc(c.label) + ' <span style="opacity:.65">' + n + '</span></button>';
+    }
+    $('player-chips').innerHTML = html;
+  }
+
   function renderPlayers(){
     var q = state.playerQuery.trim().toLowerCase();
     var list = playersData.filter(function(p){
+      if(!playerMatchesCat(p, state.playerCat)) return false;
       if(!q) return true;
       return String(p.label || '').toLowerCase().indexOf(q) !== -1 || String(p.userId || '').toLowerCase().indexOf(q) !== -1;
     });
     $('player-count').textContent = list.length + ' / ' + playersData.length + ' flagged players';
     if(!list.length){
-      $('player-wrap').innerHTML = '<div class="empty">No flagged player matches this search.</div>';
+      $('player-wrap').innerHTML = '<div class="empty">No flagged player matches these filters.</div>';
       return;
     }
     var html = '';
@@ -304,6 +348,7 @@ details .hint{color:var(--muted);font-size:.82rem;margin:8px 0 12px}
       playersData = Array.isArray(res[1] && res[1].specialPlayers) ? res[1].specialPlayers : [];
       renderStats();
       renderMods();
+      renderPlayerChips();
       renderPlayers();
       renderRules();
       $('footer-status').textContent = 'Data loaded at ' + new Date().toLocaleTimeString();
@@ -335,6 +380,14 @@ details .hint{color:var(--muted);font-size:.82rem;margin:8px 0 12px}
 
   $('mod-search').addEventListener('input', function(e){ state.modQuery = e.target.value; renderMods(); });
   $('player-search').addEventListener('input', function(e){ state.playerQuery = e.target.value; renderPlayers(); });
+
+  $('player-chips').addEventListener('click', function(e){
+    var chip = e.target.closest ? e.target.closest('.chip') : null;
+    if(!chip) return;
+    state.playerCat = chip.getAttribute('data-cat');
+    renderPlayerChips();
+    renderPlayers();
+  });
 
   $('player-wrap').addEventListener('click', function(e){
     var btn = e.target.closest ? e.target.closest('.copy') : null;
