@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0d0f">
+<meta name="description" content="YoRHa Checker database browser: Gorilla Tag mod-detection list and special player list.">
+<title>YoRHa Checker — Database</title>
+<style>
+:root{
+  --bg:#0c0d0f; --panel:#14161a; --panel2:#1a1d22; --line:#2a2e35;
+  --text:#ddd8c8; --muted:#8f8d84; --accent:#d6c592;
+  --red:#ff3b4e; --green:#4cd97b; --amber:#ffb020;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1200px 500px at 50% -200px, rgba(214,197,146,.10), transparent 70%),
+    linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px),
+    var(--bg);
+  background-size:auto, 40px 40px, 40px 40px, auto;
+  color:var(--text); font-family:var(--sans); line-height:1.5; min-height:100vh;
+}
+a{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
+header.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:14px;align-items:center}
+.logo{width:46px;height:46px;border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-family:var(--mono);font-weight:700;letter-spacing:-1px;background:rgba(214,197,146,.06)}
+h1{font-size:1.45rem;margin:0;letter-spacing:.02em}
+.sub{color:var(--muted);font-size:.86rem;margin-top:2px}
+.top-links{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--line);background:var(--panel);color:var(--text);text-decoration:none;font-size:.84rem;border-radius:6px;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:22px 0}
+.stat{background:var(--panel);border:1px solid var(--line);padding:14px 16px;border-radius:8px}
+.stat .k{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.stat .v{font-size:1.5rem;font-weight:700;font-family:var(--mono);margin-top:4px;color:var(--accent)}
+.stat .d{font-size:.8rem;color:var(--muted);margin-top:2px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 14px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.tab{padding:9px 16px;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:6px;cursor:pointer;font-size:.9rem;font-family:inherit}
+.tab[aria-selected="true"]{color:#111;background:var(--accent);border-color:var(--accent);font-weight:600}
+.panel{display:none}
+.panel.active{display:block}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.search{flex:1 1 240px;min-width:200px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:6px;color:var(--text);font-family:inherit;font-size:.92rem;outline:none}
+.search:focus{border-color:var(--accent)}
+.search::placeholder{color:#6f6d66}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:8px 12px;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;cursor:pointer;font-size:.8rem;font-family:inherit}
+.chip.on{color:var(--text);border-color:var(--accent);background:rgba(214,197,146,.10)}
+.count{color:var(--muted);font-size:.82rem;font-family:var(--mono)}
+.list{display:grid;gap:6px}
+.row{display:flex;align-items:center;gap:12px;padding:9px 12px;background:var(--panel);border:1px solid var(--line);border-radius:6px;min-width:0}
+.row:hover{border-color:#3d434d}
+.badge{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:3px 8px;border-radius:4px;flex:0 0 auto;min-width:86px;text-align:center}
+.badge.legal{color:#0d1f14;background:var(--green)}
+.badge.illegal{color:#fff;background:var(--red)}
+.badge.untrusted{color:#231700;background:var(--amber)}
+.name{font-family:var(--mono);font-size:.88rem;overflow-wrap:anywhere}
+.players{width:100%;border-collapse:collapse;font-size:.9rem}
+.players th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line)}
+.players td{padding:9px 10px;border-bottom:1px solid #1f2227;vertical-align:middle}
+.players tr:hover td{background:rgba(255,255,255,.02)}
+.swatch{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.25);vertical-align:-2px}
+.uid{font-family:var(--mono);font-size:.84rem;white-space:nowrap}
+.copy{padding:4px 8px;font-size:.72rem;border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:4px;cursor:pointer;font-family:inherit}
+.copy:hover{color:var(--accent);border-color:var(--accent)}
+details{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+summary{cursor:pointer;color:var(--accent);font-size:.9rem;font-weight:600}
+details .hint{color:var(--muted);font-size:.82rem;margin:8px 0 12px}
+.rules{display:grid;gap:5px;margin-top:10px}
+.rule{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-family:var(--mono);font-size:.82rem;padding:5px 8px;background:var(--panel2);border-radius:4px}
+.rule .arrow{color:var(--muted)}
+.exact{font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(255,176,32,.4);padding:1px 5px;border-radius:3px}
+.info p{margin:0 0 12px;max-width:78ch}
+.info code{font-family:var(--mono);font-size:.86em;background:var(--panel2);border:1px solid var(--line);padding:1px 5px;border-radius:4px}
+.info ul{margin:0 0 14px;padding-left:20px;color:var(--muted)}
+.info li{margin-bottom:5px}
+.error{display:none;margin:14px 0;padding:12px 14px;border:1px solid rgba(255,59,78,.5);background:rgba(255,59,78,.08);color:#ffb3bc;border-radius:6px;font-size:.88rem}
+.footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.78rem;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+.empty{color:var(--muted);padding:18px;text-align:center;border:1px dashed var(--line);border-radius:6px;font-size:.88rem}
+@media(max-width:640px){
+  .wrap{padding:18px 12px 42px}
+  .badge{min-width:0}
+  .row{flex-wrap:wrap;gap:6px 10px}
+  .players .hide-sm{display:none}
+  .uid{white-space:normal;overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">YC</div>
+      <div>
+        <h1>YoRHa Checker — Database</h1>
+        <div class="sub">Gorilla Tag mod detection list &amp; special player list</div>
+      </div>
+    </div>
+    <div class="top-links">
+      <a class="btn" href="https://github.com/Twil1ght-L4D2/GorillaTag-ModChecker-List" target="_blank" rel="noopener">Repository</a>
+      <a class="btn" href="mod-detection.json" target="_blank" rel="noopener">mod-detection.json</a>
+      <a class="btn" href="playerlist.json" target="_blank" rel="noopener">playerlist.json</a>
+    </div>
+  </header>
+
+  <section class="stats" aria-label="Database summary">
+    <div class="stat"><div class="k">Mod list version</div><div class="v" id="stat-version">—</div><div class="d" id="stat-updated">—</div></div>
+    <div class="stat"><div class="k">Mod entries</div><div class="v" id="stat-mods">—</div><div class="d" id="stat-mods-detail">—</div></div>
+    <div class="stat"><div class="k">Special players</div><div class="v" id="stat-players">—</div><div class="d">Known user IDs</div></div>
+    <div class="stat"><div class="k">Display-name rules</div><div class="v" id="stat-rules">—</div><div class="d">Name → readable mod name</div></div>
+  </section>
+
+  <div class="error" id="error" role="alert"></div>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-panel="panel-mods">Mod list</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="panel-players">Player list</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="panel-info">Info</button>
+  </nav>
+
+  <section class="panel active" id="panel-mods" role="tabpanel">
+    <div class="toolbar">
+      <input class="search" id="mod-search" type="search" placeholder="Search a mod name…" autocomplete="off">
+      <div class="chips" id="mod-chips">
+        <button class="chip on" data-cat="all">All</button>
+        <button class="chip" data-cat="legal">Legal</button>
+        <button class="chip" data-cat="illegal">Illegal</button>
+        <button class="chip" data-cat="untrusted">Untrusted</button>
+      </div>
+      <span class="count" id="mod-count"></span>
+    </div>
+    <div class="list" id="mod-list"><div class="empty">Loading…</div></div>
+
+    <details>
+      <summary>Display-name rules (<span id="rules-count">0</span>)</summary>
+      <div class="hint">When a mod name contains one of these fragments, the checker shows the readable name on the right.</div>
+      <div class="rules" id="rules-list"></div>
+    </details>
+
+    <details>
+      <summary>Extra data</summary>
+      <div class="hint">Special keys, network filters and hidden entries used by the checker.</div>
+      <div id="extra-info" class="hint"></div>
+    </details>
+  </section>
+
+  <section class="panel" id="panel-players" role="tabpanel">
+    <div class="toolbar">
+      <input class="search" id="player-search" type="search" placeholder="Search a label or user ID…" autocomplete="off">
+      <span class="count" id="player-count"></span>
+    </div>
+    <div id="player-wrap">
+      <table class="players">
+        <thead><tr><th>Label</th><th>User ID</th><th class="hide-sm">Color</th><th></th></tr></thead>
+        <tbody id="player-list"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-info" role="tabpanel">
+    <div class="info">
+      <p>This page shows the live contents of the two JSON files used by the <strong>YoRHa Checker</strong> Gorilla Tag mod. It reads them directly from this repository, so it updates as soon as a file is changed.</p>
+      <ul>
+        <li><code>mod-detection.json</code> — mod names in three lists: <strong>legal</strong> (allowed mods), <strong>illegal</strong> (cheat / mod menus) and <strong>untrusted</strong> (unknown or untrusted creators).</li>
+        <li><code>playerlist.json</code> — known special player user IDs with a label and a color.</li>
+      </ul>
+      <p>To add a mod, add its name to the correct list in <code>mod-detection.json</code> and add a display-name rule if the raw name is not readable. To add a player, add an object with <code>userId</code> (16 hex characters), <code>label</code> and <code>color</code> to <code>specialPlayers</code> in <code>playerlist.json</code>.</p>
+      <p>Schema version of the mod list: <span id="info-schema">—</span> · Repository: <a href="https://github.com/Twil1ght-L4D2/GorillaTag-ModChecker-List" target="_blank" rel="noopener">Twil1ght-L4D2/GorillaTag-ModChecker-List</a></p>
+    </div>
+  </section>
+
+  <div class="footer">
+    <span id="footer-status">Loading data…</span>
+    <span>Data source: raw JSON files on the <code>main</code> branch</span>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var modsData = null;
+  var playersData = [];
+  var state = { cat: 'all', modQuery: '', playerQuery: '' };
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function safeColor(c){
+    return /^#[0-9a-fA-F]{3,8}$/.test(String(c || '')) ? c : '#888888';
+  }
+  function modEntries(){
+    var out = [];
+    if(!modsData || !modsData.mods) return out;
+    [['legal','Legal'],['illegal','Illegal'],['untrusted','Untrusted']].forEach(function(pair){
+      (modsData.mods[pair[0]] || []).forEach(function(name){
+        out.push({ name: String(name), cat: pair[0], label: pair[1] });
+      });
+    });
+    return out;
+  }
+
+  function renderStats(){
+    var entries = modEntries();
+    var m = (modsData && modsData.mods) || {};
+    $('stat-version').textContent = modsData && modsData.version ? 'v' + modsData.version : '—';
+    $('stat-updated').textContent = modsData && modsData.lastUpdated ? 'Updated ' + modsData.lastUpdated : 'Live from mod-detection.json';
+    $('stat-mods').textContent = entries.length;
+    $('stat-mods-detail').textContent = (m.legal||[]).length + ' legal · ' + (m.illegal||[]).length + ' illegal · ' + (m.untrusted||[]).length + ' untrusted';
+    $('stat-players').textContent = playersData.length;
+    var rules = (modsData && modsData.displayNameRules) || [];
+    $('stat-rules').textContent = rules.length;
+    $('info-schema').textContent = modsData && modsData.schemaVersion ? String(modsData.schemaVersion) : 'not set';
+  }
+
+  function renderMods(){
+    var entries = modEntries();
+    var q = state.modQuery.trim().toLowerCase();
+    var list = entries.filter(function(e){
+      if(state.cat !== 'all' && e.cat !== state.cat) return false;
+      if(q && e.name.toLowerCase().indexOf(q) === -1 && e.label.toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    $('mod-count').textContent = list.length + ' / ' + entries.length + ' mods';
+    var html = '';
+    for(var i = 0; i < list.length; i++){
+      var e = list[i];
+      html += '<div class="row"><span class="badge ' + e.cat + '">' + e.label + '</span><span class="name">' + esc(e.name) + '</span></div>';
+    }
+    $('mod-list').innerHTML = html || '<div class="empty">No mod matches this search.</div>';
+  }
+
+  function renderPlayers(){
+    var q = state.playerQuery.trim().toLowerCase();
+    var list = playersData.filter(function(p){
+      if(!q) return true;
+      return String(p.label || '').toLowerCase().indexOf(q) !== -1 || String(p.userId || '').toLowerCase().indexOf(q) !== -1;
+    });
+    $('player-count').textContent = list.length + ' / ' + playersData.length + ' players';
+    if(!list.length){
+      $('player-wrap').innerHTML = '<div class="empty">No player matches this search.</div>';
+      return;
+    }
+    var html = '';
+    for(var i = 0; i < list.length; i++){
+      var p = list[i];
+      html += '<tr>'
+        + '<td>' + esc(p.label) + '</td>'
+        + '<td class="uid">' + esc(p.userId) + '</td>'
+        + '<td class="hide-sm"><span class="swatch" style="background:' + safeColor(p.color) + '"></span> <span class="count">' + esc(p.color || '') + '</span></td>'
+        + '<td><button class="copy" type="button" data-copy="' + esc(p.userId) + '">Copy</button></td>'
+        + '</tr>';
+    }
+    var wrap = $('player-wrap');
+    wrap.innerHTML = '<table class="players"><thead><tr><th>Label</th><th>User ID</th><th class="hide-sm">Color</th><th></th></tr></thead><tbody>' + html + '</tbody></table>';
+  }
+
+  function renderRules(){
+    var rules = (modsData && modsData.displayNameRules) || [];
+    $('rules-count').textContent = rules.length;
+    var html = '';
+    for(var i = 0; i < rules.length; i++){
+      var r = rules[i];
+      html += '<div class="rule"><span>' + esc(r.fragment) + '</span><span class="arrow">→</span><span>' + esc(r.displayName) + '</span>'
+        + (r.exactMatch ? '<span class="exact">exact</span>' : '') + '</div>';
+    }
+    $('rules-list').innerHTML = html || '<div class="empty">No display-name rules.</div>';
+
+    var extra = [];
+    var hidden = (modsData && modsData.hiddenModListEntries) || [];
+    if(hidden.length) extra.push('Hidden list entries: ' + hidden.join(', '));
+    var keys = modsData && modsData.specialKeys ? Object.keys(modsData.specialKeys) : [];
+    keys.forEach(function(k){ extra.push('Special keys “' + k + '”: ' + (modsData.specialKeys[k] || []).length + ' values'); });
+    var nf = modsData && modsData.networkValueFilters;
+    if(nf){
+      extra.push('Network filters: ' + ((nf.exactKeys || []).length) + ' exact keys, ' + ((nf.keyFragments || []).length) + ' key fragments');
+    }
+    $('extra-info').innerHTML = extra.length ? extra.map(esc).join('<br>') : 'No extra data.';
+  }
+
+  function showError(msg){
+    var box = $('error');
+    box.textContent = msg;
+    box.style.display = 'block';
+  }
+
+  function load(){
+    var stamp = '?v=' + Date.now();
+    Promise.all([
+      fetch('mod-detection.json' + stamp, { cache: 'no-store' }).then(function(r){ if(!r.ok) throw new Error('mod-detection.json: HTTP ' + r.status); return r.json(); }),
+      fetch('playerlist.json' + stamp, { cache: 'no-store' }).then(function(r){ if(!r.ok) throw new Error('playerlist.json: HTTP ' + r.status); return r.json(); })
+    ]).then(function(res){
+      modsData = res[0];
+      playersData = Array.isArray(res[1] && res[1].specialPlayers) ? res[1].specialPlayers : [];
+      renderStats();
+      renderMods();
+      renderPlayers();
+      renderRules();
+      $('footer-status').textContent = 'Data loaded at ' + new Date().toLocaleTimeString();
+    }).catch(function(err){
+      showError('Could not load the JSON files: ' + err.message + '. Open this page through GitHub Pages or a local web server.');
+      $('footer-status').textContent = 'Failed to load data';
+      $('mod-list').innerHTML = '<div class="empty">Data unavailable.</div>';
+    });
+  }
+
+  document.querySelectorAll('.tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      document.querySelectorAll('.tab').forEach(function(t){ t.setAttribute('aria-selected', 'false'); });
+      tab.setAttribute('aria-selected', 'true');
+      document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+      var panel = $(tab.getAttribute('data-panel'));
+      if(panel) panel.classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('#mod-chips .chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      document.querySelectorAll('#mod-chips .chip').forEach(function(c){ c.classList.remove('on'); });
+      chip.classList.add('on');
+      state.cat = chip.getAttribute('data-cat');
+      renderMods();
+    });
+  });
+
+  $('mod-search').addEventListener('input', function(e){ state.modQuery = e.target.value; renderMods(); });
+  $('player-search').addEventListener('input', function(e){ state.playerQuery = e.target.value; renderPlayers(); });
+
+  $('player-wrap').addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('.copy') : null;
+    if(!btn) return;
+    var text = btn.getAttribute('data-copy') || '';
+    var done = function(){
+      var old = btn.textContent;
+      btn.textContent = 'Copied';
+      setTimeout(function(){ btn.textContent = old; }, 1200);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){});
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch(err){}
+      document.body.removeChild(ta);
+    }
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>
