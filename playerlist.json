@@ -1,6 +1,36 @@
 {
   "specialPlayers": [
     {
+      "userId": "1DE506FF5392163B",
+      "label": "Toxic",
+      "color": "#FF1744"
+    },
+    {
+      "userId": "6F549C2A59566077",
+      "label": "Cheater - Long Arms",
+      "color": "#FF1744"
+    },
+    {
+      "userId": "1429EC9EA398138A",
+      "label": "Cheater - Low Hz",
+      "color": "#FF1744"
+    },
+    {
+      "userId": "1D6BA0C8299A8818",
+      "label": "Cheater - Mod Menu Root",
+      "color": "#FF1744"
+    },
+    {
+      "userId": "A5A95BBCBB7102A9",
+      "label": "Cheater - Mod Menu Root",
+      "color": "#FF1744"
+    },
+    {
+      "userId": "2EB89E781641A789",
+      "label": "Toxic",
+      "color": "#FF1744"
+    },
+    {
       "userId": "9B9D7703CD2F99BD",
       "label": "Cheater - Mod Menu Root",
       "color": "#FF1744"
