@@ -1,6 +1,11 @@
 {
   "specialPlayers": [
     {
+      "userId": "9B9D7703CD2F99BD",
+      "label": "Cheater - Mod Menu Root",
+      "color": "#FF1744"
+    },
+    {
       "userId": "C29B10B8CCAC9A52",
       "label": "Cheater - Mod Menu",
       "color": "#FF1744"
