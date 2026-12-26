@@ -1,6 +1,26 @@
 {
   "specialPlayers": [
     {
+      "userId": "4BEB78727EE38F9F",
+      "label": "Suspicious - Long arms ?",
+      "color": "#FF1744"
+    },
+    {
+      "userId": "1F36F73CEB9D3418",
+      "label": "Cheater - Mod Menu",
+      "color": "#FF1744"
+    },
+    {
+      "userId": "C355A6ABD3E80784",
+      "label": "Cheater - Mod Menu",
+      "color": "#FF1744"
+    },
+    {
+      "userId": "22FF8A3A9CC7F7C4",
+      "label": "Cheater - Mod Menu",
+      "color": "#FF1744"
+    },
+    {
       "userId": "1DE506FF5392163B",
       "label": "Toxic",
       "color": "#FF1744"
