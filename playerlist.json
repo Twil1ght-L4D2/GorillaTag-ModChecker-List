@@ -1,6 +1,21 @@
 {
   "specialPlayers": [
     {
+      "userId": "CE909A3B08A5D576",
+      "label": "Cheater - Long arms",
+      "color": "#FF1744"
+    },
+    {
+      "userId": "3365543F65C3DA59",
+      "label": "Cheater - Long arms",
+      "color": "#FF1744"
+    },
+    {
+      "userId": "F239160CFA73CC89",
+      "label": "Cheater - Long arms",
+      "color": "#FF1744"
+    },
+    {
       "userId": "A3F14F36B9819FEF",
       "label": "Cheater - Long arms + Mod Menu",
       "color": "#FF1744"
