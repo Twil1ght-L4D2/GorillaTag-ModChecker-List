@@ -1,6 +1,36 @@
 {
   "specialPlayers": [
     {
+      "userId": "A3F14F36B9819FEF",
+      "label": "Cheater - Long arms + Mod Menu",
+      "color": "#FF1744"
+    },
+    {
+      "userId": "9C8C940372988608",
+      "label": "Cheater - Low Hz",
+      "color": "#FF1744"
+    },
+    {
+      "userId": "6B060AD4031DCCB2",
+      "label": "Cheater - Long Arms",
+      "color": "#FF1744"
+    },
+    {
+      "userId": "A78EA9EC388ABB32",
+      "label": "Cheater - Tracking Glitch",
+      "color": "#FF1744"
+    },
+    {
+      "userId": "AEBDC1C496B8C60A",
+      "label": "Cheater - Mod Menu",
+      "color": "#FF1744"
+    },
+    {
+      "userId": "40918F0ADD2C4E05",
+      "label": "Cheater - Mod Menu",
+      "color": "#FF1744"
+    },
+    {
       "userId": "DC38E3E7B6D068D0",
       "label": "Cheater - Mod Menu",
       "color": "#FF1744"
