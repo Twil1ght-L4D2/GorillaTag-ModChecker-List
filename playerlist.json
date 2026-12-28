@@ -1,6 +1,11 @@
 {
   "specialPlayers": [
     {
+      "userId": "DC38E3E7B6D068D0",
+      "label": "Cheater - Mod Menu",
+      "color": "#FF1744"
+    },
+    {
       "userId": "4BEB78727EE38F9F",
       "label": "Suspicious - Long arms ?",
       "color": "#FF1744"
