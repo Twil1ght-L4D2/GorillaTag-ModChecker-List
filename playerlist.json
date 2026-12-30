@@ -1,6 +1,21 @@
 {
   "specialPlayers": [
     {
+      "userId": "A24DED8234072199",
+      "label": "Cheater - Mod Menu",
+      "color": "#FF1744"
+    },
+    {
+      "userId": "88522A277B8C00B",
+      "label": "Cheater - WalkSim",
+      "color": "#FF1744"
+    },
+    {
+      "userId": "FE08124054667244",
+      "label": "Cheater - Mod Menu",
+      "color": "#FF1744"
+    },
+    {
       "userId": "8060CEB425E32224",
       "label": "Cheater - Mod Menu",
       "color": "#FF1744"
