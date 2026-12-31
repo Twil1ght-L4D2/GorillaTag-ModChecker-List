@@ -1,6 +1,21 @@
 {
   "specialPlayers": [
     {
+      "userId": "F032D9643D1928FD",
+      "label": "Cheater - Long Arms",
+      "color": "#FF1744"
+    },
+    {
+      "userId": "238D7C677858894E",
+      "label": "Cheater - Long Arms",
+      "color": "#FF1744"
+    },
+    {
+      "userId": "13ACD3429BD45405",
+      "label": "Cheater - Mod Menu",
+      "color": "#FF1744"
+    },
+    {
       "userId": "C33CE5825E587209",
       "label": "Cheater - Mod Menu",
       "color": "#FF1744"
@@ -742,7 +757,7 @@
     },
     {
       "userId": "600EE027267950BF",
-      "label": "Cheater - World Scale / Preds+",
+      "label": "Cheater - Mod Menu + Long arms + Preds",
       "color": "#FF1744"
     },
     {
