@@ -65,6 +65,7 @@ h1{font-size:1.45rem;margin:0;letter-spacing:.02em}
 .players{width:100%;border-collapse:collapse;font-size:.9rem}
 .players th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line)}
 .players td{padding:9px 10px;border-bottom:1px solid #1f2227;vertical-align:middle}
+.players .num{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .players tr:hover td{background:rgba(255,255,255,.02)}
 .swatch{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.25);vertical-align:-2px}
 .uid{font-family:var(--mono);font-size:.84rem;white-space:nowrap}
@@ -160,7 +161,7 @@ details .hint{color:var(--muted);font-size:.82rem;margin:8px 0 12px}
     <div class="chips" id="player-chips" style="margin-bottom:14px"></div>
     <div id="player-wrap">
       <table class="players">
-        <thead><tr><th>Label</th><th>User ID</th><th class="hide-sm">Color</th><th></th></tr></thead>
+        <thead><tr><th>#</th><th>Label</th><th>User ID</th><th class="hide-sm">Color</th><th></th></tr></thead>
         <tbody id="player-list"></tbody>
       </table>
     </div>
@@ -298,7 +299,9 @@ details .hint{color:var(--muted);font-size:.82rem;margin:8px 0 12px}
     var html = '';
     for(var i = 0; i < list.length; i++){
       var p = list[i];
+      var rank = playersData.length - playersData.indexOf(p);
       html += '<tr>'
+        + '<td class="num">#' + rank + '</td>'
         + '<td>' + esc(p.label) + '</td>'
         + '<td class="uid">' + esc(p.userId) + '</td>'
         + '<td class="hide-sm"><span class="swatch" style="background:' + safeColor(p.color) + '"></span> <span class="count">' + esc(p.color || '') + '</span></td>'
@@ -306,7 +309,7 @@ details .hint{color:var(--muted);font-size:.82rem;margin:8px 0 12px}
         + '</tr>';
     }
     var wrap = $('player-wrap');
-    wrap.innerHTML = '<table class="players"><thead><tr><th>Label</th><th>User ID</th><th class="hide-sm">Color</th><th></th></tr></thead><tbody>' + html + '</tbody></table>';
+    wrap.innerHTML = '<table class="players"><thead><tr><th>#</th><th>Label</th><th>User ID</th><th class="hide-sm">Color</th><th></th></tr></thead><tbody>' + html + '</tbody></table>';
   }
 
   function renderRules(){
