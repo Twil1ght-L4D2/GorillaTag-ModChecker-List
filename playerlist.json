@@ -312,7 +312,7 @@
     },
     {
       "userId": "4C81F9D223E2C888",
-      "label": "Toxic / Doxxer",
+      "label": "Doxxer",
       "color": "#FF1744"
     },
     {
@@ -382,7 +382,7 @@
     },
     {
       "userId": "9CF33789E0984DCC",
-      "label": "Racist / Severe Toxic",
+      "label": "Severe Toxic",
       "color": "#FF1744"
     },
     {
@@ -447,7 +447,7 @@
     },
     {
       "userId": "F8C5014453BD1C0A",
-      "label": "Cheater - Tracking Glitch / Toxic",
+      "label": "Cheater - Tracking Glitch",
       "color": "#FF1744"
     },
     {
@@ -492,7 +492,7 @@
     },
     {
       "userId": "7D4E63A61C9B06EC",
-      "label": "Cheater - Soundboard Spam / Toxic",
+      "label": "Cheater - Soundboard Spam",
       "color": "#FF1744"
     },
     {
